@@ -1,0 +1,16 @@
+telethon==1.44.0
+mcp==1.28.0
+python-dotenv==1.2.0
+anyio==4.9.0
+httpx==0.28.1
+httpx-sse==0.4.0
+pydantic==2.11.3
+pydantic-settings==2.8.2
+starlette==0.46.2
+uvicorn==0.34.1
+sse-starlette==2.3.2
+jsonschema==4.23.0
+python-multipart==0.0.20
+pyaes==1.6.1
+rsa==4.9
+pyasn1==0.6.1
