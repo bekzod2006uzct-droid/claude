@@ -6,11 +6,12 @@ It will prompt for your phone number and the SMS/app code from Telegram.
 import asyncio
 from telethon import TelegramClient
 from telethon.errors import SessionPasswordNeededError
-from config import API_ID, API_HASH, SESSION_PATH
+from config import get_credentials, SESSION_PATH
 
 
 async def main():
-    client = TelegramClient(str(SESSION_PATH), API_ID, API_HASH)
+    api_id, api_hash = get_credentials()
+    client = TelegramClient(str(SESSION_PATH), api_id, api_hash)
     await client.connect()
 
     if await client.is_user_authorized():

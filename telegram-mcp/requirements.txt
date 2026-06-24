@@ -5,7 +5,7 @@ anyio==4.9.0
 httpx==0.28.1
 httpx-sse==0.4.0
 pydantic==2.11.3
-pydantic-settings==2.8.2
+pydantic-settings>=2.8.0
 starlette==0.46.2
 uvicorn==0.34.1
 sse-starlette==2.3.2

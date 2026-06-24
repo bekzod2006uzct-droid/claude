@@ -2,18 +2,22 @@ import asyncio
 import sys
 from telethon import TelegramClient
 from telethon.errors import SessionPasswordNeededError
-from config import API_ID, API_HASH, SESSION_PATH
+from config import get_credentials, SESSION_PATH
 
 _client: TelegramClient | None = None
 _lock = asyncio.Lock()
+_credentials: tuple[int, str] | None = None
 
 
 async def get_client() -> TelegramClient:
-    global _client
+    global _client, _credentials
     async with _lock:
         if _client is not None and _client.is_connected():
             return _client
-        client = TelegramClient(str(SESSION_PATH), API_ID, API_HASH)
+        if _credentials is None:
+            _credentials = get_credentials()
+        api_id, api_hash = _credentials
+        client = TelegramClient(str(SESSION_PATH), api_id, api_hash)
         await client.connect()
         if not await client.is_user_authorized():
             raise RuntimeError(
